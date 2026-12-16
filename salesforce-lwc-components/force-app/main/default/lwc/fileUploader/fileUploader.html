@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title={label} icon-name="standard:file">
+        <div class="slds-p-horizontal_medium">
+            <lightning-file-upload
+                label={label}
+                record-id={recordId}
+                accept={acceptList}
+                multiple={multiple}
+                disabled={isDisabled}
+                onuploadfinished={handleUploadFinished}
+            ></lightning-file-upload>
+
+            <template lwc:if={hasFiles}>
+                <ul class="files slds-m-top_small">
+                    <template for:each={uploadedFiles} for:item="file">
+                        <li key={file.id}>
+                            <a href={file.url}>{file.name}</a>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+</template>

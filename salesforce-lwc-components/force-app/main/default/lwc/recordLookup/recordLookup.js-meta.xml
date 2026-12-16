@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Record Lookup</masterLabel>
+    <description>Searchable lookup for any object, with keyboard support.</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__RecordPage,lightning__FlowScreen">
+            <property name="objectApiName" type="String" label="Object API name" default="Account"/>
+            <property name="label" type="String" label="Label" default="Search"/>
+            <property name="iconName" type="String" label="Icon" default="standard:account"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,68 @@
+<template>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="lookup-input">{label}</label>
+        <div class="slds-form-element__control">
+            <template lwc:if={selected}>
+                <lightning-pill class="selected" label={selected.title} onremove={handleClear}>
+                    <lightning-icon icon-name={iconName} alternative-text={objectApiName}></lightning-icon>
+                </lightning-pill>
+            </template>
+            <template lwc:else>
+                <div class={comboboxClass}>
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <input
+                            id="lookup-input"
+                            class="slds-input slds-combobox__input search"
+                            type="text"
+                            role="combobox"
+                            autocomplete="off"
+                            aria-autocomplete="list"
+                            aria-controls="lookup-listbox"
+                            aria-expanded={ariaExpanded}
+                            aria-activedescendant={activeDescendant}
+                            placeholder={placeholder}
+                            value={searchTerm}
+                            oninput={handleInput}
+                            onkeydown={handleKeyDown}
+                        />
+                        <lightning-icon
+                            class="slds-input__icon slds-input__icon_right"
+                            icon-name="utility:search"
+                            size="x-small"
+                            alternative-text="Search"
+                        ></lightning-icon>
+                    </div>
+                    <div id="lookup-listbox" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                        <template lwc:if={hasResults}>
+                            <ul class="results slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={options} for:item="option">
+                                    <li key={option.id} role="presentation" class="slds-listbox__item">
+                                        <div
+                                            id={option.optionId}
+                                            class={option.className}
+                                            role="option"
+                                            aria-selected={option.selected}
+                                            data-id={option.id}
+                                            onclick={handleOptionClick}
+                                        >
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <lightning-icon icon-name={iconName} size="small" alternative-text={objectApiName}></lightning-icon>
+                                            </span>
+                                            <span class="slds-media__body slds-listbox__option-text">{option.title}</span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:else>
+                            <p class="no-results slds-p-around_small">No matches.</p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <p class="error slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </div>
+</template>

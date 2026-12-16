@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>File Uploader</masterLabel>
+    <description>Upload files to the current record and list them.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="label" type="String" label="Label" default="Upload files"/>
+            <property name="acceptedFormats" type="String" label="Accepted formats (comma-separated)" default=""/>
+            <property name="multiple" type="Boolean" label="Allow multiple files" default="true"/>
+        </targetConfig>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="Record Id" role="inputOnly"/>
+            <property name="label" type="String" label="Label" default="Upload files"/>
+            <property name="acceptedFormats" type="String" label="Accepted formats (comma-separated)" default=""/>
+            <property name="multiple" type="Boolean" label="Allow multiple files" default="true"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title={title} icon-name="standard:record">
+        <template lwc:if={error}>
+            <p class="error slds-p-horizontal_medium slds-text-color_error">{error}</p>
+        </template>
+        <template lwc:if={hasRecords}>
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                draft-values={draftValues}
+                hide-checkbox-column
+                is-loading={isSaving}
+                onsave={handleSave}
+            ></lightning-datatable>
+        </template>
+        <template lwc:elseif={error}></template>
+        <template lwc:else>
+            <p class="empty slds-p-horizontal_medium">No records to show.</p>
+        </template>
+    </lightning-card>
+</template>
