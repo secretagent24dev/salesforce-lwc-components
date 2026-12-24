@@ -2,6 +2,8 @@
 
 Three reusable Lightning Web Components, configurable in Lightning App Builder and Flow, with secure Apex controllers and **Jest tests**.
 
+**📖 Step-by-step guide:** [Reusable LWC Components with Secure Dynamic SOQL](https://secretagent24.com/secure-lwc-components-dynamic-soql)
+
 | Component | What it does | Where |
 |---|---|---|
 | **Inline Edit Table** (`c-inline-edit-table`) | Table of any object with inline editing. Columns, labels, types and editable cells come from the object's metadata. | App, Home and Record pages |
@@ -98,5 +100,9 @@ MIT. See [LICENSE](LICENSE).
 ---
 
 Built by **[Secret Agent 24](https://secretagent24.com)**: Salesforce consulting, development and AI integrations.
+
+- 📖 Guide: [Reusable LWC Components with Secure Dynamic SOQL](https://secretagent24.com/secure-lwc-components-dynamic-soql)
+- 🛠️ Need this built for your org? [Salesforce Apex & LWC development](https://secretagent24.com/salesforce-apex-lwc-development)
+- 📚 More: [all Salesforce guides](https://secretagent24.com/guides)
 
 *Salesforce and Lightning are trademarks of Salesforce, Inc. This project is independent and not affiliated with Salesforce.*
